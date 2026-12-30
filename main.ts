@@ -1,14 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
-
-const name = readdirSync("/input")[0];
-const bytes = readFileSync("/input/" + name);
-for (let index = 0; index < bytes.length; index++) {
-  const byte = bytes[index];
-  if (byte >= 65 && byte <= 90) {
-    bytes[index] = byte + 32;
-  }
-  if (byte >= 97 && byte <= 122) {
-    bytes[index] = byte - 32;
-  }
-}
-writeFileSync("/output/" + name.replace(/\.in$/, ".out"), bytes);
+import{readFileSync}from"fs";
+const b=readFileSync(0);
+for(let i=0;i<b.length;i++){const c=b[i];if((c>64&&c<91)||(c>96&&c<123))b[i]=c^32}
+process.stdout.write(b);
